@@ -1,0 +1,43 @@
+@model IEnumerable<BeFit.Models.Session>
+
+@{
+    ViewData["Title"] = "Moje Sesje";
+}
+
+<h1>Moje Sesje</h1>
+
+<p>
+    <a asp-action="Create">Dodaj now¹ sesjê</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.StartDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EndDate)
+            </th>
+            @* Usuniêto nag³ówek User *@
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.StartDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EndDate)
+            </td>
+            @* Usuniêto komórkê z ID Usera *@
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edytuj</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Szczegó³y</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Usuñ</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

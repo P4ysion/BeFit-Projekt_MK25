@@ -1,0 +1,51 @@
+@model BeFit.Models.Exercise
+
+@{
+    ViewData["Title"] = "Usuñ æwiczenie";
+}
+
+<h1>Usuwanie</h1>
+
+<h3>Czy na pewno chcesz usun¹æ to æwiczenie?</h3>
+<div>
+    <h4>Szczegó³y æwiczenia</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Load)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Load)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Sets)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Sets)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Reps)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Reps)
+        </dd>
+        <dt class = "col-sm-2">
+            Typ
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ExerciseType.Name)
+        </dd>
+        <dt class = "col-sm-2">
+            Data sesji
+        </dt>
+        <dd class = "col-sm-10">
+            @Model.Session.StartDate.ToShortDateString()
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Usuñ" class="btn btn-danger" /> |
+        <a asp-action="Index">Wróæ do listy</a>
+    </form>
+</div>

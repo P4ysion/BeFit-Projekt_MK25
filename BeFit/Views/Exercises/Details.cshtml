@@ -1,0 +1,49 @@
+@model BeFit.Models.Exercise
+
+@{
+    ViewData["Title"] = "Szczegó³y æwiczenia";
+}
+
+<h1>Szczegó³y</h1>
+
+<div>
+    <h4>Æwiczenie</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Load)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Load)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Sets)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Sets)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Reps)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Reps)
+        </dd>
+        <dt class = "col-sm-2">
+            Data sesji
+        </dt>
+        <dd class = "col-sm-10">
+            @* Wyœwietlamy datê zamiast ID *@
+            @Model.Session.StartDate.ToShortDateString()
+        </dd>
+        <dt class = "col-sm-2">
+            Typ æwiczenia
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ExerciseType.Name)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Id">Edytuj</a> |
+    <a asp-action="Index">Wróæ do listy</a>
+</div>

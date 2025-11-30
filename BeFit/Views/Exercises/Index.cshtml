@@ -1,0 +1,60 @@
+@model IEnumerable<BeFit.Models.Exercise>
+
+@{
+    ViewData["Title"] = "Moje Æwiczenia";
+}
+
+<h1>Moje Æwiczenia</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Dodaj nowe æwiczenie</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Load)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Sets)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Reps)
+            </th>
+            <th>
+                Data Sesji
+            </th>
+            <th>
+                Typ Æwiczenia
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Load)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Sets)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Reps)
+            </td>
+            <td>
+                @* Wyœwietlanie daty zamiast ID *@
+                @item.Session.StartDate.ToShortDateString()
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ExerciseType.Name)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edytuj</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Szczegó³y</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Usuñ</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

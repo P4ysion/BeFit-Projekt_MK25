@@ -1,0 +1,56 @@
+﻿@{
+    ViewData["Title"] = "Strona Główna";
+}
+
+<div class="p-5 mb-4 bg-dark rounded-3" style="
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=1920&auto=format&fit=crop'); 
+    background-size: cover; 
+    background-position: center; 
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    color: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.5);">
+    
+    <div class="container-fluid py-5 text-center">
+        <h1 class="display-3 fw-bold">Zbuduj Siłę Strongmana</h1>
+        <p class="col-md-8 fs-4 mx-auto mb-4">
+            BeFit to Twoje centrum dowodzenia treningiem. Śledź postępy, analizuj statystyki i bij własne rekordy.
+        </p>
+        
+        @if (User.Identity.IsAuthenticated)
+        {
+            <a class="btn btn-warning btn-lg px-4 me-md-2 fw-bold" asp-controller="Exercises" asp-action="Create">Dodaj Trening</a>
+            <a class="btn btn-outline-light btn-lg px-4" asp-controller="Statistics" asp-action="Index">Sprawdź Wyniki</a>
+        }
+        else
+        {
+            <a class="btn btn-primary btn-lg px-4 me-md-2" href="/Identity/Account/Register">Dołącz Teraz</a>
+            <a class="btn btn-outline-light btn-lg px-4" href="/Identity/Account/Login">Zaloguj się</a>
+        }
+    </div>
+</div>
+
+<div class="row align-items-md-stretch">
+    <div class="col-md-4 mb-3">
+        <div class="h-100 p-4 text-white bg-dark rounded-3 border border-secondary">
+            <h2>Twoje Sesje</h2>
+            <p>Przeglądaj historię swoich treningów. Każda sesja jest zapisywana, abyś miał pełną kontrolę nad częstotliwością ćwiczeń.</p>
+            <a class="btn btn-outline-warning" asp-controller="Sessions" asp-action="Index">Zobacz Sesje</a>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="h-100 p-4 bg-light border rounded-3">
+            <h2>Baza Ćwiczeń</h2>
+            <p>Przysiady, martwy ciąg, wyciskanie? Mamy wszystko. Dodawaj własne rekordy do bazy typów ćwiczeń.</p>
+            <a class="btn btn-outline-dark" asp-controller="ExerciseTypes" asp-action="Index">Lista Ćwiczeń</a>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="h-100 p-4 text-white bg-primary rounded-3" style="background: linear-gradient(45deg, #0d6efd, #0dcaf0);">
+            <h2>Statystyki</h2>
+            <p>Analizuj swoje postępy z ostatnich 4 tygodni. Sprawdź maksymalne ciężary i całkowitą objętość treningową.</p>
+            <a class="btn btn-light text-primary fw-bold" asp-controller="Statistics" asp-action="Index">Analiza</a>
+        </div>
+    </div>
+</div>
